@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Nuevo mantenimiento</title>
+</head>
+<body>
+
+<h1>Registrar mantenimiento</h1>
+
+<form action="/guardar-mantenimiento"
+      method="post">
+
+<select name="activo.id">
+
+<option
+th:each="a : ${activos}"
+th:value="${a.id}"
+th:text="${a.nombre}">
+</option>
+
+</select>
+
+<br><br>
+
+<select name="tipo">
+
+<option>Preventivo</option>
+<option>Correctivo</option>
+
+</select>
+
+<br><br>
+
+<input
+type="date"
+name="fechaProgramada">
+
+<br><br>
+
+<textarea
+name="observaciones">
+</textarea>
+
+<br><br>
+
+<label>Teléfono contacto</label>
+<input type="text" name="contactoTelefono" placeholder="3144884996">
+
+<br><br>
+
+<button type="submit" class="btn-module btn-primary">
+Guardar
+</button>
+
+</form>
+
+</body>
+</html>

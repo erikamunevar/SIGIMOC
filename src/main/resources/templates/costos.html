@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+<meta charset="UTF-8">
+<title>Costos SIGIMOC</title>
+
+<script src="https://cdn.tailwindcss.com"></script>
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<link rel="stylesheet" href="/css/app.css">
+
+</head>
+<body class="bg-slate-100 p-8">
+
+<h1 class="text-3xl font-bold mb-6">
+    Costos Operativos
+</h1>
+
+<div class="mb-4">
+    <div class="text-lg">Costo mensual total</div>
+    <div class="text-2xl font-bold" th:text="${totalCostos}"></div>
+</div>
+
+<div class="card mb-6 p-4 bg-white">
+    <canvas id="costosCategoriaChart" style="height:220px;"></canvas>
+</div>
+
+<table class="table-auto w-full bg-white">
+
+    <thead>
+
+    <tr class="bg-slate-700 text-white">
+
+        <th class="p-3">ID</th>
+        <th class="p-3">Recurso</th>
+        <th class="p-3">Categoría</th>
+        <th class="p-3">Costo Mensual</th>
+        <th class="p-3">Costo Anual</th>
+
+    </tr>
+
+    </thead>
+
+    <tbody>
+
+    <tr th:each="c : ${costos}">
+
+        <td th:text="${c.id}"></td>
+
+        <td th:text="${c.recurso}"></td>
+
+        <td th:text="${c.categoria}"></td>
+
+        <td th:text="${c.costoMensual}"></td>
+
+        <td th:text="${c.costoAnual}"></td>
+
+    </tr>
+
+    </tbody>
+
+</table>
+
+<script th:inline="javascript">
+let categoriasCostos = /*[[${categoriasCostos}]]*/ [];
+let valoresCostos = /*[[${valoresCostos}]]*/ [];
+
+new Chart(document.getElementById('costosCategoriaChart'), {
+    type: 'bar',
+    data: { labels: categoriasCostos, datasets: [{ label: 'Costo Mensual', data: valoresCostos, backgroundColor: '#10b981' }] },
+    options: { responsive: true, maintainAspectRatio: false, scales: { y: { beginAtZero: true } } }
+});
+
+</script>
+
+</body>
+</html>
